@@ -1,0 +1,31 @@
+# /config/packages/gas_boiler/gas_boiler_status.yaml
+# Gas boiler status as Ukrainian text, from the EMS-ESP service code number.
+# Boiler: Bosch Condens 5700i W, read through an EMS-ESP gateway (MQTT, read-only). HA never writes to the boiler.
+# Code meanings: Bosch Condens 5700i W service manual, as given by the owner (2026-12-02). Not verified by us.
+# EMS-ESP often reports the text service code as "--" even when the number is set, so the number is the source.
+
+template:
+  - sensor:
+      - name: "Газовий котел — статус"
+        unique_id: gas_boiler_status
+        default_entity_id: sensor.gas_boiler_status
+        availability: "{{ has_value('sensor.boiler_servicecodenumber') }}"
+        state: >
+          {%- set codes = {
+            200: 'Опалення',
+            201: 'Нагрів бойлера ГВП',
+            202: 'Програма оптимізації',
+            203: 'Очікування, немає запиту',
+            204: 'Пауза: подача гарячіша за задану',
+            208: 'Тест димових газів',
+            358: 'Захист насоса від блокування'
+          } -%}
+          {%- set n = states('sensor.boiler_servicecodenumber') | int(-1) -%}
+          {%- set sc = states('sensor.boiler_servicecode') -%}
+          {%- if n in codes -%}{{ codes[n] }}
+          {%- elif sc in ['--', '', 'unknown', 'unavailable'] -%}Код {{ n }}
+          {%- else -%}Код {{ n }} ({{ sc }})
+          {%- endif -%}
+        attributes:
+          code: "{{ states('sensor.boiler_servicecodenumber') | int(-1) }}"
+          service_code: "{{ states('sensor.boiler_servicecode') }}"
