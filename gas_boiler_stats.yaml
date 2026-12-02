@@ -1,0 +1,58 @@
+# /config/packages/gas_boiler/gas_boiler_stats.yaml
+# Gas boiler time and periods by service code, for today (from 00:00, reset at midnight).
+# Source: sensor.boiler_servicecodenumber from EMS-ESP (numbers, not the Ukrainian text of sensor.gas_boiler_status).
+# Codes: 200 heating, 201 DHW tank charging, 204 pause (flow hotter than set). See gas_boiler_status.yaml.
+# history_stats has no default_entity_id: the entity_id comes from the English name,
+# so keep the names as they are; a Ukrainian display name can be set in the UI (unique_id allows it).
+# type time = hours; type count = number of separate periods in the state (a period running at 00:00 counts too).
+
+sensor:
+  - platform: history_stats
+    name: "Gas boiler heating time today"
+    unique_id: gas_boiler_heating_time_today
+    entity_id: sensor.boiler_servicecodenumber
+    state: "200"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+    state_class: total_increasing
+
+  - platform: history_stats
+    name: "Gas boiler DHW time today"
+    unique_id: gas_boiler_dhw_time_today
+    entity_id: sensor.boiler_servicecodenumber
+    state: "201"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+    state_class: total_increasing
+
+  - platform: history_stats
+    name: "Gas boiler pause time today"
+    unique_id: gas_boiler_pause_time_today
+    entity_id: sensor.boiler_servicecodenumber
+    state: "204"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+    state_class: total_increasing
+
+  - platform: history_stats
+    name: "Gas boiler DHW count today"
+    unique_id: gas_boiler_dhw_count_today
+    entity_id: sensor.boiler_servicecodenumber
+    state: "201"
+    type: count
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+    state_class: total_increasing
+
+  - platform: history_stats
+    name: "Gas boiler pause count today"
+    unique_id: gas_boiler_pause_count_today
+    entity_id: sensor.boiler_servicecodenumber
+    state: "204"
+    type: count
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+    state_class: total_increasing

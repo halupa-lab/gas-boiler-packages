@@ -9,6 +9,7 @@ Home Assistant YAML packages for a gas boiler (Bosch Condens 5700i W) read throu
 | File | What it does |
 |---|---|
 | `gas_boiler_status.yaml` | `sensor.gas_boiler_status`: the boiler service code number as Ukrainian text (heating, DHW charging, pause, …) |
+| `gas_boiler_stats.yaml` | `history_stats` for today: hours in heating (200), DHW charging (201) and pause (204), and the number of DHW and pause periods |
 
 ## Requirements
 
