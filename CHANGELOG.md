@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.0 — 2026-12-03
+
+- New: `sensor.gas_boiler_last_error` («Газовий котел — остання помилка») shows the code in EMS-ESP `sensor.boiler_lastcode` as Ukrainian text from the Bosch installer manual (table 74); codes not in the table show as «Код N». Attributes: `code` (number), `approx_time` (estimated from the UBA operating time, too late if the boiler was off since the error) and `raw`.
+
 ## v0.2.0 — 2026-12-02
 
 - New: `gas_boiler_stats.yaml` with five `history_stats` sensors for today (from 00:00) on `sensor.boiler_servicecodenumber`: hours in heating (200), DHW charging (201) and pause (204), and the number of DHW and pause periods.
