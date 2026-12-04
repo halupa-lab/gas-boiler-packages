@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.2 — 2026-12-04
+
+- Fix: `sensor.gas_boiler_last_error` attribute `approx_time` is now computed once per error (`raw`) and kept. Before, it was re-estimated on every update and drifted later (by ~24 min in one night for the same 2965), because the UBA operating-time counter falls behind the wall clock. After an HA restart or template reload it is computed again.
+
 ## v0.3.1 — 2026-12-04
 
 - `sensor.gas_boiler_status`: texts for the short operating codes around burner starts: 283 «Запуск пальника», 284 «Розпалювання: відкрито газову арматуру», 305 «Пауза після нагріву ГВП». They are not in the 5700i W manual; the meanings come from Bosch/Buderus code lists of the same EMS boiler family.

@@ -4,6 +4,9 @@
 # Example source value: `--(2972) @uptime 1084183 - 1084183 min`.
 # `approx_time` is estimated from the UBA operating time (minutes while the
 # boiler is powered), so it is too late if the boiler was off since the error.
+# It is computed once per error (`raw`) and then kept, because the UBA counter
+# can fall behind the wall clock (the estimate drifted later by ~24 min in one
+# night). After an HA restart or template reload it is computed again.
 template:
   - sensor:
       - name: "Газовий котел — остання помилка"
@@ -92,7 +95,9 @@ template:
           approx_time: >
             {%- set raw = states('sensor.boiler_lastcode') -%}
             {%- set up = states('sensor.boiler_ubauptime') | int(-1) -%}
-            {%- if up >= 0 and raw | regex_search('@uptime [0-9]+') -%}
+            {%- set prev = this.attributes.get('approx_time') if this.attributes is defined else none -%}
+            {%- if prev and this.attributes.get('raw') == raw -%}{{ prev }}
+            {%- elif up >= 0 and raw | regex_search('@uptime [0-9]+') -%}
               {%- set start = raw | regex_findall_index('@uptime ([0-9]+)') | int -%}
               {{ (now().replace(second=0, microsecond=0)
                   - timedelta(minutes=up - start)).isoformat() }}
