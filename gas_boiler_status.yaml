@@ -2,6 +2,7 @@
 # Gas boiler status as Ukrainian text, from the EMS-ESP service code number.
 # Boiler: Bosch Condens 5700i W, read through an EMS-ESP gateway (MQTT, read-only). HA never writes to the boiler.
 # Code meanings: Bosch Condens 5700i W service manual, as given by the owner (2026-12-02). Not verified by us.
+# 283/284/305 are not in the 5700i W manual: meanings from Bosch/Buderus code lists of the same EMS boiler family.
 # EMS-ESP often reports the text service code as "--" even when the number is set, so the number is the source.
 
 template:
@@ -18,6 +19,9 @@ template:
             203: 'Очікування, немає запиту',
             204: 'Пауза: подача гарячіша за задану',
             208: 'Тест димових газів',
+            283: 'Запуск пальника',
+            284: 'Розпалювання: відкрито газову арматуру',
+            305: 'Пауза після нагріву ГВП',
             358: 'Захист насоса від блокування'
           } -%}
           {%- set n = states('sensor.boiler_servicecodenumber') | int(-1) -%}

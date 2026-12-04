@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.1 — 2026-12-04
+
+- `sensor.gas_boiler_status`: texts for the short operating codes around burner starts: 283 «Запуск пальника», 284 «Розпалювання: відкрито газову арматуру», 305 «Пауза після нагріву ГВП». They are not in the 5700i W manual; the meanings come from Bosch/Buderus code lists of the same EMS boiler family.
+
 ## v0.3.0 — 2026-12-03
 
 - New: `sensor.gas_boiler_last_error` («Газовий котел — остання помилка») shows the code in EMS-ESP `sensor.boiler_lastcode` as Ukrainian text from the Bosch installer manual (table 74); codes not in the table show as «Код N». Attributes: `code` (number), `approx_time` (estimated from the UBA operating time, too late if the boiler was off since the error) and `raw`.
