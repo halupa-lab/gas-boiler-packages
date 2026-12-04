@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.2 — 2026-12-04
+## v0.4.0 — 2026-12-04
 
 - Fix: `sensor.gas_boiler_last_error` attribute `approx_time` is now computed once per error (`raw`) and kept. Before, it was re-estimated on every update and drifted later (by ~24 min in one night for the same 2965), because the UBA operating-time counter falls behind the wall clock. After an HA restart or template reload it is computed again.
 
