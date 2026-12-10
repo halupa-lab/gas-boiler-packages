@@ -9,6 +9,7 @@ Home Assistant YAML packages for a gas boiler (Bosch Condens 5700i W) read throu
 | File | What it does |
 |---|---|
 | `gas_boiler_status.yaml` | `sensor.gas_boiler_status`: the boiler service code number as Ukrainian text (heating, DHW charging, pause, …) |
+| `gas_boiler_gas.yaml` | Estimated gas use (not a meter): `sensor.gas_boiler_gas_rate` (m³/h now) and `sensor.gas_boiler_gas_total` (m³ since the EMS-ESP gateway was installed, for the Energy dashboard) |
 | `gas_boiler_last_error.yaml` | `sensor.gas_boiler_last_error`: the last boiler error as Ukrainian text, with attributes `code`, `approx_time` and `raw` |
 | `gas_boiler_stats.yaml` | `history_stats` for today: hours in heating (200), DHW charging (201) and pause (204), and the number of DHW and pause periods |
 
@@ -33,7 +34,7 @@ In the Terminal & SSH app:
 cd /config/packages
 git clone https://github.com/halupa-lab/gas-boiler-packages.git gas_boiler
 cd gas_boiler
-git checkout v0.3.0
+git checkout v0.5.0
 ```
 
 Then Developer tools → YAML → **Check configuration**, and reload **Template entities** (or restart Home Assistant if the new sensor does not appear).

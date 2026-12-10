@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.0 — 2026-12-10
+
+- New: `gas_boiler_gas.yaml` with an ESTIMATE of the boiler gas use (not a gas meter): `sensor.gas_boiler_gas_rate` («Газовий котел — газ зараз», m³/h, from burner power % × nominal power) and `sensor.gas_boiler_gas_total` («Газовий котел — газ усього», m³, from EMS-ESP `sensor.boiler_nrgtotal`, counted since the gateway was installed). 9.5 kWh per m³. The total has `device_class: gas` and `state_class: total`, so it can be added to the HA Energy dashboard.
+
 ## v0.4.0 — 2026-12-04
 
 - Fix: `sensor.gas_boiler_last_error` attribute `approx_time` is now computed once per error (`raw`) and kept. Before, it was re-estimated on every update and drifted later (by ~24 min in one night for the same 2965), because the UBA operating-time counter falls behind the wall clock. After an HA restart or template reload it is computed again.
