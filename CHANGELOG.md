@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.6.0 — 2026-12-10
+
+- New in `gas_boiler_gas.yaml`: the gas estimate split by use, `sensor.gas_boiler_gas_heating` («Газовий котел — газ на опалення», from EMS-ESP `sensor.boiler_nrgheat`) and `sensor.gas_boiler_gas_dhw` («Газовий котел — газ на ГВП», from `sensor.boiler_dhw_nrg`), m³, `device_class: gas`, `state_class: total`. For the Energy dashboard add these two instead of the total, so heating and DHW show in two colours without counting gas twice.
+
 ## v0.5.0 — 2026-12-10
 
 - New: `gas_boiler_gas.yaml` with an ESTIMATE of the boiler gas use (not a gas meter): `sensor.gas_boiler_gas_rate` («Газовий котел — газ зараз», m³/h, from burner power % × nominal power) and `sensor.gas_boiler_gas_total` («Газовий котел — газ усього», m³, from EMS-ESP `sensor.boiler_nrgtotal`, counted since the gateway was installed). 9.5 kWh per m³. The total has `device_class: gas` and `state_class: total`, so it can be added to the HA Energy dashboard.

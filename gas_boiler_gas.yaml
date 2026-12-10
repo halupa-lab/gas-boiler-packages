@@ -4,7 +4,7 @@
 # - Gas total: sensor.boiler_nrgtotal, the energy EMS-ESP itself adds up as burner power % × nominal
 #   power × time, counted since the gateway was installed (kept in the gateway memory).
 # kWh → m³: 9.5 kWh per m³ of natural gas (Hi, Bosch installer manual tech data). Change KWH_PER_M3
-# below in both sensors after comparing with the house gas meter.
+# below in all four sensors after comparing with the house gas meter.
 # state_class total (not total_increasing) for the gas total: if EMS-ESP restarts and reports a
 # slightly lower value, HA counts a small negative step instead of a meter reset (a whole-total spike).
 
@@ -34,3 +34,29 @@ template:
         state: >
           {%- set KWH_PER_M3 = 9.5 -%}
           {{ (states('sensor.boiler_nrgtotal') | float(0) / KWH_PER_M3) | round(3) }}
+
+      # The same estimate split by use. In the Energy dashboard add these two (not the total too),
+      # so a day bar shows heating and DHW gas in two colours; their sum is the total.
+      - name: "Газовий котел — газ на опалення"
+        unique_id: gas_boiler_gas_heating
+        default_entity_id: sensor.gas_boiler_gas_heating
+        icon: mdi:radiator
+        unit_of_measurement: "m³"
+        device_class: gas
+        state_class: total
+        availability: "{{ states('sensor.boiler_nrgheat') | float(0) > 0 }}"
+        state: >
+          {%- set KWH_PER_M3 = 9.5 -%}
+          {{ (states('sensor.boiler_nrgheat') | float(0) / KWH_PER_M3) | round(3) }}
+
+      - name: "Газовий котел — газ на ГВП"
+        unique_id: gas_boiler_gas_dhw
+        default_entity_id: sensor.gas_boiler_gas_dhw
+        icon: mdi:water-boiler
+        unit_of_measurement: "m³"
+        device_class: gas
+        state_class: total
+        availability: "{{ states('sensor.boiler_dhw_nrg') | float(0) > 0 }}"
+        state: >
+          {%- set KWH_PER_M3 = 9.5 -%}
+          {{ (states('sensor.boiler_dhw_nrg') | float(0) / KWH_PER_M3) | round(3) }}
